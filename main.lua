@@ -1052,7 +1052,7 @@ local function getLastCharTab()
 	repeat
 		frame = _G["CharacterFrameTab" .. i]
 		i = i + 1
-	until not _G["CharacterFrameTab" .. i]
+	until (not _G["CharacterFrameTab" .. i]) or (not _G["CharacterFrameTab" .. i]:IsVisible())
 	return frame
 end
 
@@ -1081,7 +1081,7 @@ end
 
 local function createSlotButtonContainer()
 	local frame = CreateFrame("Button", nil, PaperDollFrame, "BackdropTemplate")
-	frame:SetPoint("LEFT", getLastCharTab(), "RIGHT", 2, 0)
+	frame:SetPoint("LEFT", getLastCharTab(), "RIGHT", 5, 0)
 	-- frame.bg = CreateFrame("Frame", nil, CharacterMainHandSlot, "BackdropTemplate")
 	DSH:FormatFrame(frame, true)
 	frame:SetSize(SLOT_BUTTON_SIZE, 20)
